@@ -19,7 +19,8 @@ bool searchRecursive(BSTNode* root, int key);
 bool searchIterative(BSTNode* root, int key);
 void inorderPrint(BSTNode* root);
 void freeTree(BSTNode* root);
- BSTNode* minValueNode(BSTNode* root);
+void deleteRecursive(BSTNode*& root, int key);
+BSTNode* minValueNode(BSTNode* root);
 
 int main() {
     BSTNode* root = nullptr;
@@ -43,8 +44,9 @@ int main() {
     cout << "Search 9 (it): "  << 
         (searchIterative(root,9)?"Found":"Not Found") << "\n";
 
-   // Always free dynamically allocated memory
+    // Free all dynamically allocated nodes
     freeTree(root);
+    root = nullptr;
 
     return 0;
 }
@@ -146,6 +148,7 @@ void freeTree(BSTNode* root) {
     return curr;
 }
 
+
 // Delete node
 void deleteRecursive(BSTNode*& root, int key) {
      if (root == nullptr) {
@@ -157,6 +160,7 @@ void deleteRecursive(BSTNode*& root, int key) {
     } else if (key > root->data) {
         deleteRecursive(root->right, key);
     } else {      // Found the node
+
         // Case 1: Leaf: L and R pointers are nullptr
         if (!root->left && !root->right) {
             delete root;
@@ -168,7 +172,7 @@ void deleteRecursive(BSTNode*& root, int key) {
             delete root;
             root = child;
         }
-        // Case 3: Two children
+      // Case 3: Two children
         else {
             BSTNode* succ = minValueNode(root->right);
             root->data = succ->data;
